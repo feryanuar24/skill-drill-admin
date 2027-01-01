@@ -79,31 +79,23 @@
 </script>
 
 <div
-  class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 selection:bg-black selection:text-[#fde047]"
+  class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4"
   on:click={handleClose}
   role="presentation"
 >
   <div
-    class="bg-white rounded-2xl shadow-[8px_8px_0px_rgba(0,0,0,1)] border-4 border-black w-full max-w-md overflow-hidden relative"
+    class="card rounded-xl w-full max-w-lg overflow-hidden shadow-xl"
     on:click|stopPropagation
     role="presentation"
   >
     <!-- Modal Header -->
-    <div
-      class="flex items-center justify-between px-6 py-4 bg-[#fdf5cb] border-b-3 border-black"
-    >
-      <div class="flex items-center space-x-2.5">
-        <span
-          class="w-8 h-8 bg-[#fde047] border-2 border-black rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,1)] flex items-center justify-center text-sm font-black"
-        >
-          👥
-        </span>
-        <h2 class="text-lg font-black uppercase tracking-tight text-black">
-          {user ? "Edit User" : "Add New User"}
-        </h2>
-      </div>
+    <div class="card-header">
+      <h2 class="card-title">
+        {user ? "Edit User" : "Tambah User"}
+      </h2>
       <button
-        class="w-8 h-8 flex items-center justify-center bg-white hover:bg-gray-100 border-2 border-black rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,1)] text-black font-black text-sm leading-none transition-all cursor-pointer hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none"
+        type="button"
+        class="btn btn-icon btn-secondary rounded-lg text-ink-3 hover:text-ink"
         on:click={handleClose}
         aria-label="Close"
       >
@@ -112,57 +104,44 @@
     </div>
 
     <!-- Modal Form -->
-    <form on:submit|preventDefault={handleSubmit} class="p-6 space-y-4">
+    <form on:submit|preventDefault={handleSubmit} class="card-body space-y-4">
       <div>
-        <label
-          for="username"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-        >
-          Username <span class="text-rose-500">*</span>
+        <label for="username" class="form-label">
+          Username <span class="text-danger">*</span>
         </label>
         <input
           id="username"
           type="text"
           bind:value={formData.username}
           placeholder="e.g. john_doe"
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.username
-            ? 'border-rose-500 bg-rose-50'
-            : ''}"
+          class="form-input {errors.username ? 'border-danger' : ''}"
         />
         {#if errors.username}
-          <p class="mt-1 text-xs font-bold text-rose-600">{errors.username}</p>
+          <p class="mt-1.5 text-xs text-danger">{errors.username}</p>
         {/if}
       </div>
 
       <div>
-        <label
-          for="email"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-        >
-          Email <span class="text-rose-500">*</span>
+        <label for="email" class="form-label">
+          Email <span class="text-danger">*</span>
         </label>
         <input
           id="email"
           type="email"
           bind:value={formData.email}
           placeholder="e.g. user@example.com"
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.email
-            ? 'border-rose-500 bg-rose-50'
-            : ''}"
+          class="form-input {errors.email ? 'border-danger' : ''}"
         />
         {#if errors.email}
-          <p class="mt-1 text-xs font-bold text-rose-600">{errors.email}</p>
+          <p class="mt-1.5 text-xs text-danger">{errors.email}</p>
         {/if}
       </div>
 
       <div>
-        <label
-          for="password"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-        >
-          Password {#if user}<span class="text-[10px] font-bold text-black/50"
-              >(leave empty to keep current)</span
-            >{:else}<span class="text-rose-500">*</span>{/if}
+        <label for="password" class="form-label">
+          Password {#if user}<span class="text-xs font-normal text-ink-3"
+              >(kosongkan jika tidak diubah)</span
+            >{:else}<span class="text-danger">*</span>{/if}
         </label>
         <input
           id="password"
@@ -170,64 +149,43 @@
           bind:value={formData.password}
           placeholder="••••••••"
           required={!user}
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.password
-            ? 'border-rose-500 bg-rose-50'
-            : ''}"
+          class="form-input {errors.password ? 'border-danger' : ''}"
         />
         {#if errors.password}
-          <p class="mt-1 text-xs font-bold text-rose-600">{errors.password}</p>
+          <p class="mt-1.5 text-xs text-danger">{errors.password}</p>
         {/if}
       </div>
 
-      <div>
-        <label
-          for="role"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-          >Role</label
-        >
-        <select
-          id="role"
-          bind:value={formData.role}
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all"
-        >
-          <option value="student">Student</option>
-          <option value="admin">Admin</option>
-        </select>
-      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="role" class="form-label">Role</label>
+          <select id="role" bind:value={formData.role} class="form-input">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
 
-      <div>
-        <label
-          for="is_verified"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-          >Verified Status</label
-        >
-        <select
-          id="is_verified"
-          bind:value={formData.is_verified}
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all"
-        >
-          <option value={true}>Verified (True)</option>
-          <option value={false}>Unverified (False)</option>
-        </select>
+        <div>
+          <label for="is_verified" class="form-label">Status Verifikasi</label>
+          <select
+            id="is_verified"
+            bind:value={formData.is_verified}
+            class="form-input"
+          >
+            <option value={true}>Verified</option>
+            <option value={false}>Unverified</option>
+          </select>
+        </div>
       </div>
 
       <!-- Modal Footer -->
       <div
-        class="flex items-center justify-end space-x-3 pt-4 border-t-2 border-black/10"
+        class="flex items-center justify-end gap-2.5 pt-4 border-t border-line"
       >
-        <button
-          type="button"
-          class="px-4 py-2.5 text-xs font-black uppercase tracking-wider text-black bg-white hover:bg-gray-100 rounded-xl border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none cursor-pointer transition-all"
-          on:click={handleClose}
-        >
-          Cancel
+        <button type="button" class="btn btn-secondary" on:click={handleClose}>
+          Batal
         </button>
-        <button
-          type="submit"
-          class="px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black bg-[#fde047] hover:bg-[#facc15] rounded-xl border-3 border-black shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none cursor-pointer transition-all"
-        >
-          Save User
-        </button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
       </div>
     </form>
   </div>

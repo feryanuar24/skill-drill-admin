@@ -103,31 +103,23 @@
 </script>
 
 <div
-  class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 selection:bg-black selection:text-[#fde047] overflow-y-auto"
+  class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
   on:click={handleClose}
   role="presentation"
 >
   <div
-    class="bg-white rounded-2xl shadow-[8px_8px_0px_rgba(0,0,0,1)] border-4 border-black w-full max-w-2xl my-8 overflow-hidden relative"
+    class="card rounded-xl w-full max-w-2xl my-8 overflow-hidden shadow-xl"
     on:click|stopPropagation
     role="presentation"
   >
     <!-- Modal Header -->
-    <div
-      class="flex items-center justify-between px-6 py-4 bg-[#fdf5cb] border-b-3 border-black"
-    >
-      <div class="flex items-center space-x-2.5">
-        <span
-          class="w-8 h-8 bg-[#fde047] border-2 border-black rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,1)] flex items-center justify-center text-sm font-black"
-        >
-          ❓
-        </span>
-        <h2 class="text-lg font-black uppercase tracking-tight text-black">
-          {question ? "Edit Question" : "Add New Question"}
-        </h2>
-      </div>
+    <div class="card-header">
+      <h2 class="card-title">
+        {question ? "Edit Soal" : "Tambah Soal"}
+      </h2>
       <button
-        class="w-8 h-8 flex items-center justify-center bg-white hover:bg-gray-100 border-2 border-black rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,1)] text-black font-black text-sm leading-none transition-all cursor-pointer hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none"
+        type="button"
+        class="btn btn-icon btn-secondary rounded-lg text-ink-3 hover:text-ink"
         on:click={handleClose}
         aria-label="Close"
       >
@@ -138,71 +130,57 @@
     <!-- Modal Form -->
     <form
       on:submit|preventDefault={handleSubmit}
-      class="p-6 space-y-4 max-h-[80vh] overflow-y-auto"
+      class="card-body space-y-4 max-h-[80vh] overflow-y-auto"
     >
       <!-- Topic Selector -->
       <div>
-        <label
-          for="topic_id"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-        >
-          Topic <span class="text-rose-500">*</span>
+        <label for="topic_id" class="form-label">
+          Topik <span class="text-danger">*</span>
         </label>
         <select
           id="topic_id"
           bind:value={formData.topic_id}
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all cursor-pointer {errors.topic_id
-            ? 'border-rose-500 bg-rose-50'
-            : ''}"
+          class="form-input {errors.topic_id ? 'border-danger' : ''}"
         >
-          <option value={0} disabled>-- Select a Topic --</option>
+          <option value={0} disabled>-- Pilih Topik --</option>
           {#each topics as topic}
             <option value={topic.id}>{topic.name}</option>
           {/each}
         </select>
         {#if errors.topic_id}
-          <p class="mt-1 text-xs font-bold text-rose-600">{errors.topic_id}</p>
+          <p class="mt-1.5 text-xs text-danger">{errors.topic_id}</p>
         {/if}
       </div>
 
       <!-- Question Text -->
       <div>
-        <label
-          for="question_text"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-        >
-          Question Text <span class="text-rose-500">*</span>
+        <label for="question_text" class="form-label">
+          Pertanyaan <span class="text-danger">*</span>
         </label>
         <textarea
           id="question_text"
           bind:value={formData.question_text}
           placeholder="Enter the question or problem prompt..."
           rows="3"
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.question_text
-            ? 'border-rose-500 bg-rose-50'
-            : ''}"
+          class="form-input {errors.question_text ? 'border-danger' : ''}"
         />
         {#if errors.question_text}
-          <p class="mt-1 text-xs font-bold text-rose-600">
-            {errors.question_text}
-          </p>
+          <p class="mt-1.5 text-xs text-danger">{errors.question_text}</p>
         {/if}
       </div>
 
       <!-- Multiple Choice Options -->
       <div class="space-y-3">
-        <span
-          class="block text-xs font-black uppercase tracking-wider text-black"
-        >
-          Answer Options <span class="text-rose-500">*</span>
+        <span class="form-label mb-1">
+          Pilihan Jawaban <span class="text-danger">*</span>
         </span>
 
         <!-- Option A -->
         <div>
-          <div class="flex items-center space-x-2">
+          <div class="flex items-center gap-2.5">
             <label
               for="option_a"
-              class="w-8 h-8 rounded-lg bg-[#fde047] border-2 border-black flex items-center justify-center text-xs font-black shrink-0 shadow-[2px_2px_0px_rgba(0,0,0,1)] cursor-pointer"
+              class="w-9 h-9 rounded-lg bg-page border border-line-strong text-ink-2 flex items-center justify-center text-xs font-semibold shrink-0 cursor-pointer"
             >
               A
             </label>
@@ -211,24 +189,20 @@
               type="text"
               bind:value={formData.option_a}
               placeholder="Option A text"
-              class="flex-1 px-3.5 py-2 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.option_a
-                ? 'border-rose-500 bg-rose-50'
-                : ''}"
+              class="form-input {errors.option_a ? 'border-danger' : ''}"
             />
           </div>
           {#if errors.option_a}
-            <p class="mt-1 ml-10 text-xs font-bold text-rose-600">
-              {errors.option_a}
-            </p>
+            <p class="mt-1 ml-11 text-xs text-danger">{errors.option_a}</p>
           {/if}
         </div>
 
         <!-- Option B -->
         <div>
-          <div class="flex items-center space-x-2">
+          <div class="flex items-center gap-2.5">
             <label
               for="option_b"
-              class="w-8 h-8 rounded-lg bg-[#fde047] border-2 border-black flex items-center justify-center text-xs font-black shrink-0 shadow-[2px_2px_0px_rgba(0,0,0,1)] cursor-pointer"
+              class="w-9 h-9 rounded-lg bg-page border border-line-strong text-ink-2 flex items-center justify-center text-xs font-semibold shrink-0 cursor-pointer"
             >
               B
             </label>
@@ -237,24 +211,20 @@
               type="text"
               bind:value={formData.option_b}
               placeholder="Option B text"
-              class="flex-1 px-3.5 py-2 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.option_b
-                ? 'border-rose-500 bg-rose-50'
-                : ''}"
+              class="form-input {errors.option_b ? 'border-danger' : ''}"
             />
           </div>
           {#if errors.option_b}
-            <p class="mt-1 ml-10 text-xs font-bold text-rose-600">
-              {errors.option_b}
-            </p>
+            <p class="mt-1 ml-11 text-xs text-danger">{errors.option_b}</p>
           {/if}
         </div>
 
         <!-- Option C -->
         <div>
-          <div class="flex items-center space-x-2">
+          <div class="flex items-center gap-2.5">
             <label
               for="option_c"
-              class="w-8 h-8 rounded-lg bg-[#fde047] border-2 border-black flex items-center justify-center text-xs font-black shrink-0 shadow-[2px_2px_0px_rgba(0,0,0,1)] cursor-pointer"
+              class="w-9 h-9 rounded-lg bg-page border border-line-strong text-ink-2 flex items-center justify-center text-xs font-semibold shrink-0 cursor-pointer"
             >
               C
             </label>
@@ -263,24 +233,20 @@
               type="text"
               bind:value={formData.option_c}
               placeholder="Option C text"
-              class="flex-1 px-3.5 py-2 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.option_c
-                ? 'border-rose-500 bg-rose-50'
-                : ''}"
+              class="form-input {errors.option_c ? 'border-danger' : ''}"
             />
           </div>
           {#if errors.option_c}
-            <p class="mt-1 ml-10 text-xs font-bold text-rose-600">
-              {errors.option_c}
-            </p>
+            <p class="mt-1 ml-11 text-xs text-danger">{errors.option_c}</p>
           {/if}
         </div>
 
         <!-- Option D -->
         <div>
-          <div class="flex items-center space-x-2">
+          <div class="flex items-center gap-2.5">
             <label
               for="option_d"
-              class="w-8 h-8 rounded-lg bg-[#fde047] border-2 border-black flex items-center justify-center text-xs font-black shrink-0 shadow-[2px_2px_0px_rgba(0,0,0,1)] cursor-pointer"
+              class="w-9 h-9 rounded-lg bg-page border border-line-strong text-ink-2 flex items-center justify-center text-xs font-semibold shrink-0 cursor-pointer"
             >
               D
             </label>
@@ -289,58 +255,60 @@
               type="text"
               bind:value={formData.option_d}
               placeholder="Option D text"
-              class="flex-1 px-3.5 py-2 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all {errors.option_d
-                ? 'border-rose-500 bg-rose-50'
-                : ''}"
+              class="form-input {errors.option_d ? 'border-danger' : ''}"
             />
           </div>
           {#if errors.option_d}
-            <p class="mt-1 ml-10 text-xs font-bold text-rose-600">
-              {errors.option_d}
-            </p>
+            <p class="mt-1 ml-11 text-xs text-danger">{errors.option_d}</p>
           {/if}
         </div>
       </div>
 
       <!-- Correct Answer Selection -->
       <div>
-        <span
-          class="block text-xs font-black uppercase tracking-wider text-black mb-2"
-        >
-          Correct Answer <span class="text-rose-500">*</span>
+        <span class="form-label">
+          Jawaban Benar <span class="text-danger">*</span>
         </span>
         <div class="grid grid-cols-4 gap-2.5">
           {#each ["A", "B", "C", "D"] as opt}
             <button
               type="button"
-              class="py-2.5 px-3 rounded-xl border-2 border-black font-black text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center space-x-1.5 {formData.correct_answer ===
+              class="h-10 px-3 rounded-lg border text-sm font-medium transition cursor-pointer flex items-center justify-center gap-1.5 {formData.correct_answer ===
               opt
-                ? 'bg-[#86efac] text-black shadow-[3px_3px_0px_rgba(0,0,0,1)] scale-[1.02]'
-                : 'bg-white hover:bg-gray-100 text-black/70 shadow-[2px_2px_0px_rgba(0,0,0,1)]'}"
+                ? 'border-primary bg-primary-light text-primary'
+                : 'border-line-strong bg-white text-ink-2 hover:bg-page'}"
               on:click={() => (formData.correct_answer = opt)}
             >
-              <span class="text-sm"
-                >{formData.correct_answer === opt ? "✓" : ""}</span
-              >
-              <span>Option {opt}</span>
+              {#if formData.correct_answer === opt}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="2"
+                  stroke="currentColor"
+                  class="w-3.5 h-3.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m4.5 12.75 6 6 9-13.5"
+                  />
+                </svg>
+              {/if}
+              <span>{opt}</span>
             </button>
           {/each}
         </div>
         {#if errors.correct_answer}
-          <p class="mt-1 text-xs font-bold text-rose-600">
-            {errors.correct_answer}
-          </p>
+          <p class="mt-1.5 text-xs text-danger">{errors.correct_answer}</p>
         {/if}
       </div>
 
       <!-- Explanation -->
       <div>
-        <label
-          for="explanation"
-          class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-        >
-          Explanation <span class="text-[10px] font-normal text-black/50"
-            >(Optional)</span
+        <label for="explanation" class="form-label">
+          Penjelasan <span class="text-xs font-normal text-ink-3"
+            >(Opsional)</span
           >
         </label>
         <textarea
@@ -348,27 +316,18 @@
           bind:value={formData.explanation}
           placeholder="Explain why the correct answer is right..."
           rows="3"
-          class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black placeholder:text-black/40 focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all"
+          class="form-input"
         />
       </div>
 
       <!-- Modal Footer -->
       <div
-        class="flex items-center justify-end space-x-3 pt-4 border-t-2 border-black/10"
+        class="flex items-center justify-end gap-2.5 pt-4 border-t border-line"
       >
-        <button
-          type="button"
-          class="px-4 py-2.5 text-xs font-black uppercase tracking-wider text-black bg-white hover:bg-gray-100 rounded-xl border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none cursor-pointer transition-all"
-          on:click={handleClose}
-        >
-          Cancel
+        <button type="button" class="btn btn-secondary" on:click={handleClose}>
+          Batal
         </button>
-        <button
-          type="submit"
-          class="px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black bg-[#fde047] hover:bg-[#facc15] rounded-xl border-3 border-black shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none cursor-pointer transition-all"
-        >
-          {question ? "Save Changes" : "Create Question"}
-        </button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
       </div>
     </form>
   </div>

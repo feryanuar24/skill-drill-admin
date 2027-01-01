@@ -92,38 +92,26 @@
 </script>
 
 <Layout title="AI Question Generator">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <!-- Generator Form Card -->
-    <div
-      class="lg:col-span-5 bg-white rounded-2xl border-4 border-black shadow-[6px_6px_0px_rgba(0,0,0,1)] p-6 sm:p-8 h-fit relative overflow-hidden"
-    >
-      <div class="mb-6">
-        <div
-          class="inline-block bg-[#fde047] border-2 border-black px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider text-black mb-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]"
-        >
-          AI Tool
-        </div>
-        <h2 class="text-xl font-black uppercase tracking-tight text-black">
-          Generate Questions
-        </h2>
-        <p class="text-xs sm:text-sm font-bold text-black/70 mt-1">
-          Generate quiz questions automatically from a selected topic or an
-          uploaded PDF document.
-        </p>
+    <div class="card h-fit">
+      <div class="card-header">
+        <h2 class="card-title">Parameter Soal</h2>
+        <span class="badge badge-primary">AI</span>
       </div>
 
-      {#if error}
-        <div
-          class="mb-5 p-3.5 bg-[#ffe4e6] border-3 border-black text-black text-xs sm:text-sm font-bold rounded-xl shadow-[3px_3px_0px_rgba(0,0,0,1)] flex items-center space-x-2.5"
-        >
-          <span class="text-lg"
-            ><svg
+      <div class="card-body">
+        {#if error}
+          <div
+            class="mb-4 bg-danger-light text-danger rounded-lg p-3 text-sm flex items-start gap-2"
+          >
+            <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="1.5"
               stroke="currentColor"
-              class="size-6"
+              class="w-4 h-4 shrink-0 mt-0.5"
             >
               <path
                 stroke-linecap="round"
@@ -131,193 +119,165 @@
                 d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
               />
             </svg>
-          </span>
-          <span>{error}</span>
-        </div>
-      {/if}
+            <span>{error}</span>
+          </div>
+        {/if}
 
-      {#if success}
-        <div
-          class="mb-5 p-3.5 bg-[#bbf7d0] border-3 border-black text-black text-xs sm:text-sm font-bold rounded-xl shadow-[3px_3px_0px_rgba(0,0,0,1)] flex items-center space-x-2.5"
-        >
-          <span class="text-lg">
+        {#if success}
+          <div
+            class="mb-4 bg-success-light text-success rounded-lg p-3 text-sm flex items-start gap-2"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="1.5"
               stroke="currentColor"
-              class="size-6"
+              class="w-4 h-4 shrink-0 mt-0.5"
             >
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"
+                d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
               />
             </svg>
-          </span>
-          <span>{success}</span>
-        </div>
-      {/if}
+            <span>{success}</span>
+          </div>
+        {/if}
 
-      <form on:submit|preventDefault={handleGenerate} class="space-y-4">
-        <div>
-          <label
-            for="topic"
-            class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-          >
-            Select Topic <span class="text-rose-500">*</span>
-          </label>
-          <select
-            id="topic"
-            bind:value={selectedTopicId}
-            required
-            class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
-          >
-            <option value={null}>-- Choose a topic --</option>
-            {#each topics as topic}
-              <option value={topic.id}>{topic.name}</option>
-            {/each}
-          </select>
-        </div>
-
-        <div>
-          <label
-            for="prompt-theme"
-            class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-          >
-            Prompt Theme <span class="text-rose-500">*</span>
-          </label>
-          <input
-            id="prompt-theme"
-            type="text"
-            bind:value={promptTheme}
-            placeholder="e.g. Go concurrency, AWS networking..."
-            required
-            class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all"
-          />
-          <span class="text-[11px] font-bold text-black/50 mt-1 block"
-            >Theme or topic focus for question generation</span
-          >
-        </div>
-
-        <div>
-          <label
-            for="num-questions"
-            class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-          >
-            Number of Questions <span class="text-rose-500">*</span>
-          </label>
-          <input
-            id="num-questions"
-            type="number"
-            bind:value={numQuestions}
-            min="1"
-            max="50"
-            required
-            class="w-full px-3.5 py-2.5 bg-[#fef9c3]/30 focus:bg-white border-2 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all"
-          />
-          <span class="text-[11px] font-bold text-black/50 mt-1 block"
-            >Between 1 and 50 questions</span
-          >
-        </div>
-
-        <div>
-          <label
-            for="file"
-            class="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
-          >
-            Upload PDF File <span class="text-[10px] font-normal text-black/50"
-              >(Optional)</span
+        <form on:submit|preventDefault={handleGenerate} class="space-y-4">
+          <div>
+            <label for="topic" class="form-label">
+              Pilih Topik <span class="text-danger">*</span>
+            </label>
+            <select
+              id="topic"
+              bind:value={selectedTopicId}
+              required
+              class="form-input"
             >
-          </label>
-          <div class="relative">
+              <option value={null}>-- Pilih topik --</option>
+              {#each topics as topic}
+                <option value={topic.id}>{topic.name}</option>
+              {/each}
+            </select>
+          </div>
+
+          <div>
+            <label for="prompt-theme" class="form-label">
+              Tema Prompt <span class="text-danger">*</span>
+            </label>
+            <input
+              id="prompt-theme"
+              type="text"
+              bind:value={promptTheme}
+              placeholder="e.g. Go concurrency, AWS networking..."
+              required
+              class="form-input"
+            />
+            <span class="text-xs text-ink-4 mt-1 block">
+              Fokus materi untuk pembuatan soal
+            </span>
+          </div>
+
+          <div>
+            <label for="num-questions" class="form-label">
+              Jumlah Soal <span class="text-danger">*</span>
+            </label>
+            <input
+              id="num-questions"
+              type="number"
+              bind:value={numQuestions}
+              min="1"
+              max="50"
+              required
+              class="form-input"
+            />
+            <span class="text-xs text-ink-4 mt-1 block">
+              Antara 1 hingga 50 soal
+            </span>
+          </div>
+
+          <div>
+            <label for="file" class="form-label">
+              Upload PDF <span class="text-xs font-normal text-ink-3"
+                >(Opsional)</span
+              >
+            </label>
             <input
               id="file"
               type="file"
               accept=".pdf"
               on:change={handleFileChange}
               disabled={loading}
-              class="block w-full text-xs font-bold text-black file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-2 file:border-black file:text-xs file:font-black file:uppercase file:tracking-wider file:bg-[#fde047] hover:file:bg-[#facc15] file:text-black file:cursor-pointer file:shadow-[2px_2px_0px_rgba(0,0,0,1)] border-2 border-black rounded-xl bg-[#fef9c3]/20 p-2 cursor-pointer"
+              class="block w-full text-xs text-ink-2 border border-line-strong rounded-lg p-1.5 bg-page/40 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-primary-light file:text-primary hover:file:bg-primary hover:file:text-white file:transition file:cursor-pointer cursor-pointer"
             />
+            <span class="text-xs text-ink-4 mt-1 block">
+              Maksimal 10MB (khusus file PDF)
+            </span>
           </div>
-          <span class="text-[11px] font-bold text-black/50 mt-1 block"
-            >Maximum file size: 10MB (PDF only)</span
-          >
-        </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          class="w-full mt-2 py-3.5 px-4 bg-[#fde047] hover:bg-[#facc15] disabled:opacity-60 border-3 border-black text-black font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:cursor-not-allowed"
-        >
-          {#if loading}
-            <svg
-              class="animate-spin h-5 w-5 text-black"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              ></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
-            <span>Generating Questions...</span>
-          {:else}
-            <span
-              ><svg
+          <button
+            type="submit"
+            disabled={loading}
+            class="btn btn-primary w-full h-11 mt-2"
+          >
+            {#if loading}
+              <svg
+                class="animate-spin h-4 w-4 text-white"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
+              </svg>
+              <span>Menghasilkan Soal...</span>
+            {:else}
+              <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke-width="1.5"
                 stroke="currentColor"
-                class="size-6"
+                class="w-4 h-4"
               >
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
+                  d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"
                 />
               </svg>
-            </span>
-            <span>Generate Questions</span>
-          {/if}
-        </button>
-      </form>
+              <span>Generate Soal AI</span>
+            {/if}
+          </button>
+        </form>
+      </div>
     </div>
 
-    <!-- Results Card -->
-    <div class="lg:col-span-7">
+    <!-- Results Column -->
+    <div class="lg:col-span-2">
       {#if generatedQuestions.length > 0}
-        <div
-          class="bg-white rounded-2xl border-4 border-black shadow-[6px_6px_0px_rgba(0,0,0,1)] p-6 sm:p-8"
-        >
-          <div
-            class="flex items-center justify-between mb-6 pb-4 border-b-3 border-black"
-          >
-            <h2
-              class="text-lg sm:text-xl font-black uppercase tracking-tight text-black"
-            >
-              Generated Results ({generatedQuestions.length})
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              Hasil Generate ({generatedQuestions.length})
             </h2>
-            <span
-              class="text-xs font-black uppercase tracking-wider px-3 py-1 bg-[#86efac] text-black border-2 border-black rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,1)]"
-            >
-              Ready
-            </span>
+            <span class="badge badge-success">Siap</span>
           </div>
 
-          <div class="space-y-4">
+          <div class="card-body space-y-4">
             {#each generatedQuestions as question, idx}
               {@const optionsList = [
                 { label: "A", text: question.option_a },
@@ -331,16 +291,14 @@
                   opt.text !== "",
               )}
 
-              <div
-                class="p-5 bg-[#fef9c3]/30 border-3 border-black rounded-2xl shadow-[3px_3px_0px_rgba(0,0,0,1)] space-y-3"
-              >
-                <div class="flex items-start space-x-3">
+              <div class="p-5 rounded-xl border border-line bg-page/40 space-y-3">
+                <div class="flex items-start gap-3">
                   <span
-                    class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#fde047] border-2 border-black text-black text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] shrink-0 mt-0.5"
+                    class="w-7 h-7 rounded-lg bg-primary-light text-primary text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5"
                   >
                     {idx + 1}
                   </span>
-                  <p class="text-sm font-bold text-black leading-relaxed">
+                  <p class="text-sm font-medium text-ink leading-relaxed">
                     {question.question_text || question.text}
                   </p>
                 </div>
@@ -348,18 +306,22 @@
                 {#if optionsList.length > 0}
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-10">
                     {#each optionsList as option}
+                      {@const isCorrect =
+                        (question.correct_answer || question.answer) ===
+                        option.label}
                       <div
-                        class="flex items-start space-x-2 p-2.5 bg-white border-2 border-black rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-bold text-black {(question.correct_answer ||
-                          question.answer) === option.label
-                          ? 'ring-2 ring-emerald-500 bg-emerald-50'
-                          : ''}"
+                        class="flex items-start gap-2 p-2.5 rounded-lg border text-xs {isCorrect
+                          ? 'bg-success-light text-success border-success/30 font-medium'
+                          : 'bg-white text-ink-2 border-line'}"
                       >
                         <span
-                          class="font-black text-black bg-[#fde047] px-1.5 py-0.5 rounded border border-black text-[10px] shrink-0"
+                          class="w-5 h-5 rounded text-[11px] font-semibold flex items-center justify-center shrink-0 {isCorrect
+                            ? 'bg-success text-white'
+                            : 'bg-page text-ink-3'}"
                         >
                           {option.label}
                         </span>
-                        <span class="wrap-break-words">{option.text}</span>
+                        <span class="break-words pt-0.5">{option.text}</span>
                       </div>
                     {/each}
                   </div>
@@ -367,14 +329,14 @@
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-10">
                     {#each question.options as option, optIdx}
                       <div
-                        class="flex items-start space-x-2 p-2.5 bg-white border-2 border-black rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-bold text-black"
+                        class="flex items-start gap-2 p-2.5 bg-white border border-line rounded-lg text-xs text-ink-2"
                       >
                         <span
-                          class="font-black text-black bg-[#fde047] px-1.5 py-0.5 rounded border border-black text-[10px] shrink-0"
+                          class="w-5 h-5 rounded bg-page text-ink-3 text-[11px] font-semibold flex items-center justify-center shrink-0"
                         >
                           {String.fromCharCode(65 + optIdx)}
                         </span>
-                        <span class="wrap-break-words">{option}</span>
+                        <span class="break-words pt-0.5">{option}</span>
                       </div>
                     {/each}
                   </div>
@@ -382,28 +344,20 @@
 
                 {#if question.correct_answer || question.answer}
                   <div class="pl-10">
-                    <div
-                      class="p-3 bg-[#bbf7d0] border-2 border-black rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-bold text-black flex items-center space-x-2"
-                    >
-                      <span
-                        class="font-black uppercase tracking-wider bg-black text-white px-1.5 py-0.5 rounded text-[10px]"
-                        >Correct Answer:</span
-                      >
-                      <span>{question.correct_answer || question.answer}</span>
-                    </div>
+                    <span class="badge badge-success">
+                      Jawaban Benar: {question.correct_answer ||
+                        question.answer}
+                    </span>
                   </div>
                 {/if}
 
                 {#if question.explanation}
                   <div class="pl-10">
                     <div
-                      class="p-3 bg-[#e0f2fe] border-2 border-black rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-bold text-black space-y-1"
+                      class="p-3 bg-primary-light/60 rounded-lg text-xs space-y-1"
                     >
-                      <span
-                        class="font-black uppercase tracking-wider bg-black text-white px-1.5 py-0.5 rounded text-[10px] inline-block"
-                        >Explanation:</span
-                      >
-                      <p class="text-black/80 font-medium leading-relaxed">
+                      <p class="font-semibold text-primary">Penjelasan</p>
+                      <p class="text-ink-2 leading-relaxed">
                         {question.explanation}
                       </p>
                     </div>
@@ -415,34 +369,66 @@
         </div>
       {:else}
         <div
-          class="bg-white rounded-2xl border-4 border-black shadow-[6px_6px_0px_rgba(0,0,0,1)] p-8 sm:p-12 text-center flex flex-col items-center justify-center h-full min-h-85"
+          class="card p-10 sm:p-14 text-center flex flex-col items-center justify-center h-full min-h-[360px]"
         >
-          <div
-            class="w-16 h-16 bg-[#fde047] border-3 border-black rounded-2xl shadow-[4px_4px_0px_rgba(0,0,0,1)] flex items-center justify-center text-3xl mb-4 transform -rotate-3"
+          <!-- Clean blue inline SVG illustration -->
+          <svg
+            viewBox="0 0 120 96"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-28 h-24 mb-5"
+            aria-hidden="true"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
+            <rect
+              x="16"
+              y="14"
+              width="76"
+              height="68"
+              rx="10"
+              fill="#E9F3FF"
+              stroke="#1B84FF"
               stroke-width="1.5"
-              stroke="currentColor"
-              class="size-6"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
-              />
-            </svg>
-          </div>
-          <h3
-            class="text-base sm:text-lg font-black uppercase tracking-tight text-black mb-1"
-          >
-            No Questions Generated Yet
+            />
+            <rect x="28" y="28" width="40" height="6" rx="3" fill="#1B84FF" />
+            <rect
+              x="28"
+              y="42"
+              width="52"
+              height="5"
+              rx="2.5"
+              fill="#1B84FF"
+              fill-opacity="0.35"
+            />
+            <rect
+              x="28"
+              y="54"
+              width="46"
+              height="5"
+              rx="2.5"
+              fill="#1B84FF"
+              fill-opacity="0.35"
+            />
+            <rect
+              x="28"
+              y="66"
+              width="32"
+              height="5"
+              rx="2.5"
+              fill="#1B84FF"
+              fill-opacity="0.25"
+            />
+            <circle cx="92" cy="24" r="14" fill="#1B84FF" />
+            <path
+              d="M92 17.5L93.8 22.2L98.5 24L93.8 25.8L92 30.5L90.2 25.8L85.5 24L90.2 22.2L92 17.5Z"
+              fill="white"
+            />
+          </svg>
+          <h3 class="text-base font-semibold text-ink mb-1">
+            Belum Ada Soal yang Dihasilkan
           </h3>
-          <p class="text-xs sm:text-sm font-bold text-black/60 max-w-sm">
-            Select a topic on the left and click "Generate Questions" to create
-            AI-powered quizzes.
+          <p class="text-sm text-ink-3 max-w-sm">
+            Pilih topik dan tema prompt di panel sebelah kiri, lalu klik
+            "Generate Soal AI" untuk membuat soal otomatis.
           </p>
         </div>
       {/if}

@@ -66,110 +66,107 @@
   $: visiblePages = getVisiblePages(page, totalPages);
 </script>
 
-<div
-  class="bg-white rounded-2xl shadow-[6px_6px_0px_rgba(0,0,0,1)] border-4 border-black overflow-hidden flex flex-col"
->
+<div class="card overflow-hidden flex flex-col">
   {#if loading}
     <div
-      class="py-16 flex flex-col items-center justify-center text-black space-y-3"
+      class="py-16 flex flex-col items-center justify-center text-ink-3 gap-3"
     >
-      <svg
-        class="animate-spin h-9 w-9 text-black"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-      >
-        <circle
-          class="opacity-25"
-          cx="12"
-          cy="12"
-          r="10"
-          stroke="currentColor"
-          stroke-width="4"
-        ></circle>
-        <path
-          class="opacity-75"
-          fill="currentColor"
-          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-        ></path>
-      </svg>
-      <span class="text-sm font-black uppercase tracking-wider text-black"
-        >Loading records...</span
-      >
+      <div
+        class="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin"
+      ></div>
+      <span class="text-sm font-medium">Memuat data...</span>
     </div>
   {:else if rows.length === 0}
     <div
-      class="py-16 flex flex-col items-center justify-center text-black space-y-2"
+      class="py-16 px-4 flex flex-col items-center justify-center text-center gap-2"
     >
-      <span
-        class="text-4xl p-3 bg-[#fdf5cb] border-3 border-black rounded-2xl shadow-[3px_3px_0px_rgba(0,0,0,1)] mb-2"
-        >📭</span
+      <div
+        class="w-12 h-12 rounded-xl bg-page text-ink-4 flex items-center justify-center mb-1"
       >
-      <p class="text-base font-black uppercase text-black">No data available</p>
-      <p class="text-xs font-bold text-black/60">
-        There are no records to display matching your criteria.
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="w-6 h-6"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.013 1.244h3.218a2.25 2.25 0 0 0 2.013-1.244l.256-.512a2.25 2.25 0 0 1 2.013-1.244h3.859m-19.5.338V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H6.911a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661Z"
+          />
+        </svg>
+      </div>
+      <p class="text-sm font-semibold text-ink">Tidak ada data</p>
+      <p class="text-xs text-ink-3 max-w-sm">
+        Tidak ada data yang sesuai dengan filter atau pencarian Anda.
       </p>
     </div>
   {:else}
     <div class="overflow-x-auto flex-1">
-      <table class="w-full text-left border-collapse">
+      <table class="table-clean">
         <thead>
-          <tr
-            class="bg-[#fde047] border-b-3 border-black text-xs font-black text-black uppercase tracking-wider select-none"
-          >
+          <tr class="select-none">
             {#each columns as col}
               {@const isSortable = col.sortable !== false}
               {@const isSorted = sortBy === col.key}
               <th
-                class="py-4 px-4 sm:px-6 transition-colors {isSortable
-                  ? 'cursor-pointer hover:bg-[#facc15]'
+                class="whitespace-nowrap transition-colors {isSortable
+                  ? 'cursor-pointer hover:text-ink'
                   : ''}"
                 style:width={col.width || "auto"}
                 on:click={() => handleHeaderClick(col)}
               >
-                <div class="inline-flex items-center space-x-1.5">
+                <div class="inline-flex items-center gap-1.5">
                   <span>{col.label}</span>
                   {#if isSortable}
-                    <span class="inline-flex flex-col text-[10px] leading-none shrink-0">
+                    <span class="inline-flex shrink-0">
                       {#if isSorted}
                         {#if sortOrder === "asc"}
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                            class="w-4 h-4 text-black font-black"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.5"
+                            stroke="currentColor"
+                            class="w-3.5 h-3.5 text-primary"
                           >
                             <path
-                              fill-rule="evenodd"
-                              d="M10 17a.75.75 0 0 1-.75-.75V5.612L5.29 9.77a.75.75 0 0 1-1.08-1.04l5.25-5.5a.75.75 0 0 1 1.08 0l5.25 5.5a.75.75 0 1 1-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0 1 10 17Z"
-                              clip-rule="evenodd"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"
                             />
                           </svg>
                         {:else}
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                            class="w-4 h-4 text-black font-black"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.5"
+                            stroke="currentColor"
+                            class="w-3.5 h-3.5 text-primary"
                           >
                             <path
-                              fill-rule="evenodd"
-                              d="M10 3a.75.75 0 0 1 .75.75v10.638l3.96-4.158a.75.75 0 1 1 1.08 1.04l-5.25 5.5a.75.75 0 0 1-1.08 0l-5.25-5.5a.75.75 0 1 1 1.08-1.04l3.96 4.158V3.75A.75.75 0 0 1 10 3Z"
-                              clip-rule="evenodd"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"
                             />
                           </svg>
                         {/if}
                       {:else}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                          class="w-3.5 h-3.5 text-black/35 group-hover:text-black/60"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="w-3.5 h-3.5 text-ink-4"
                         >
                           <path
-                            fill-rule="evenodd"
-                            d="M10.53 3.47a.75.75 0 0 0-1.06 0L6.22 6.72a.75.75 0 0 0 1.06 1.06L10 5.06l2.72 2.72a.75.75 0 1 0 1.06-1.06l-3.25-3.25Zm-4.31 9.81 3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 1 0-1.06-1.06L10 14.94l-2.72-2.72a.75.75 0 0 0-1.06 1.06Z"
-                            clip-rule="evenodd"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
                           />
                         </svg>
                       {/if}
@@ -178,16 +175,14 @@
                 </div>
               </th>
             {/each}
-            <th class="py-4 px-4 sm:px-6 text-right w-44">Actions</th>
+            <th class="text-right w-28 whitespace-nowrap">Aksi</th>
           </tr>
         </thead>
-        <tbody
-          class="divide-y-2 divide-black/10 text-xs sm:text-sm font-semibold text-black"
-        >
+        <tbody>
           {#each rows as row (row.id || JSON.stringify(row))}
-            <tr class="hover:bg-[#fef9c3]/50 transition-colors">
+            <tr>
               {#each columns as col}
-                <td class="py-4 px-4 sm:px-6">
+                <td>
                   <slot name="cell" {row} {col}>
                     {row[col.key] !== undefined && row[col.key] !== null
                       ? row[col.key]
@@ -195,20 +190,22 @@
                   </slot>
                 </td>
               {/each}
-              <td class="py-4 px-4 sm:px-6 text-right">
-                <div class="flex items-center justify-end space-x-2">
+              <td class="text-right">
+                <div class="flex items-center justify-end gap-1.5">
                   <button
-                    class="px-3 py-1.5 text-xs font-black uppercase tracking-wider text-black bg-[#38bdf8] hover:bg-[#0284c7] hover:text-white rounded-lg border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
+                    type="button"
+                    class="btn btn-icon btn-light rounded-lg"
                     on:click={() => onEdit(row)}
-                    title="Edit Record"
+                    title="Edit"
+                    aria-label="Edit"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
-                      stroke-width="1.8"
+                      stroke-width="1.5"
                       stroke="currentColor"
-                      class="size-4"
+                      class="w-4 h-4"
                     >
                       <path
                         stroke-linecap="round"
@@ -218,17 +215,19 @@
                     </svg>
                   </button>
                   <button
-                    class="px-3 py-1.5 text-xs font-black uppercase tracking-wider text-white bg-[#f43f5e] hover:bg-[#e11d48] rounded-lg border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
+                    type="button"
+                    class="btn btn-icon btn-light-danger rounded-lg"
                     on:click={() => onDelete(row)}
-                    title="Delete Record"
+                    title="Hapus"
+                    aria-label="Hapus"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
-                      stroke-width="1.8"
+                      stroke-width="1.5"
                       stroke="currentColor"
-                      class="size-4"
+                      class="w-4 h-4"
                     >
                       <path
                         stroke-linecap="round"
@@ -246,26 +245,27 @@
     </div>
   {/if}
 
-  <!-- Neo-brutalist Pagination Footer -->
+  <!-- Metronic Pagination Footer -->
   {#if pagination && totalItems > 0}
     <div
-      class="bg-[#fefce8] border-t-3 border-black p-4 flex flex-col md:flex-row items-center justify-between gap-4"
+      class="border-t border-line px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4"
     >
       <!-- Entries Info & Limit Selector -->
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="text-xs font-bold text-black">
-          Showing <span class="font-black text-black">{fromItem}</span> to
-          <span class="font-black text-black">{toItem}</span> of
-          <span class="font-black text-black">{totalItems}</span> entries
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="text-sm text-ink-3">
+          Menampilkan <span class="font-medium text-ink">{fromItem}–{toItem}</span>
+          dari <span class="font-medium text-ink">{totalItems}</span>
         </span>
 
-        <div class="flex items-center space-x-1.5 pl-2 border-l-2 border-black/20">
-          <label for="table-limit-select" class="text-xs font-bold text-black/70">Per page:</label>
+        <div class="flex items-center gap-2">
+          <label for="table-limit-select" class="text-xs text-ink-3"
+            >Per halaman:</label
+          >
           <select
             id="table-limit-select"
             value={limit}
             on:change={(e) => onLimitChange(Number(e.currentTarget.value))}
-            class="px-2 py-1 bg-white border-2 border-black rounded-lg text-xs font-black text-black shadow-[2px_2px_0px_rgba(0,0,0,1)] focus:outline-none cursor-pointer"
+            class="h-8 px-2.5 bg-white border border-line-strong rounded-md text-xs font-medium text-ink focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 cursor-pointer"
           >
             {#each limitOptions as opt}
               <option value={opt}>{opt}</option>
@@ -275,23 +275,27 @@
       </div>
 
       <!-- Navigation buttons -->
-      <div class="flex items-center space-x-1 sm:space-x-1.5 flex-wrap justify-center">
+      <div class="flex items-center gap-1 flex-wrap justify-center">
         <!-- First Page -->
         <button
-          class="px-2.5 py-1.5 bg-white border-2 border-black rounded-lg text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-[#fde047] disabled:opacity-40 disabled:pointer-events-none active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+          type="button"
+          class="w-8 h-8 rounded-md text-sm text-ink-2 hover:bg-page disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition cursor-pointer"
           disabled={page <= 1}
           on:click={() => onPageChange(1)}
-          title="First Page"
+          title="Halaman Pertama"
+          aria-label="First Page"
         >
           «
         </button>
 
         <!-- Previous Page -->
         <button
-          class="px-3 py-1.5 bg-white border-2 border-black rounded-lg text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-[#fde047] disabled:opacity-40 disabled:pointer-events-none active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+          type="button"
+          class="w-8 h-8 rounded-md text-sm text-ink-2 hover:bg-page disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition cursor-pointer"
           disabled={page <= 1}
           on:click={() => onPageChange(page - 1)}
-          title="Previous Page"
+          title="Sebelumnya"
+          aria-label="Previous Page"
         >
           ‹
         </button>
@@ -299,14 +303,18 @@
         <!-- Page Numbers -->
         {#each visiblePages as p}
           {#if p === "..."}
-            <span class="px-2 py-1 text-xs font-black text-black/50 select-none">
+            <span
+              class="w-8 h-8 text-sm text-ink-4 flex items-center justify-center select-none"
+            >
               ...
             </span>
           {:else}
             <button
-              class="min-w-8 px-2.5 py-1.5 border-2 border-black rounded-lg text-xs font-black transition-all cursor-pointer {p === page
-                ? 'bg-[#fde047] text-black shadow-[2px_2px_0px_rgba(0,0,0,1)] scale-105'
-                : 'bg-white text-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-[#fef9c3] active:shadow-none active:translate-x-0.5 active:translate-y-0.5'}"
+              type="button"
+              class="min-w-8 h-8 px-2 rounded-md text-sm font-medium transition cursor-pointer flex items-center justify-center {p ===
+              page
+                ? 'bg-primary text-white'
+                : 'text-ink-2 hover:bg-page'}"
               on:click={() => onPageChange(Number(p))}
             >
               {p}
@@ -316,20 +324,24 @@
 
         <!-- Next Page -->
         <button
-          class="px-3 py-1.5 bg-white border-2 border-black rounded-lg text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-[#fde047] disabled:opacity-40 disabled:pointer-events-none active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+          type="button"
+          class="w-8 h-8 rounded-md text-sm text-ink-2 hover:bg-page disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition cursor-pointer"
           disabled={page >= totalPages}
           on:click={() => onPageChange(page + 1)}
-          title="Next Page"
+          title="Berikutnya"
+          aria-label="Next Page"
         >
           ›
         </button>
 
         <!-- Last Page -->
         <button
-          class="px-2.5 py-1.5 bg-white border-2 border-black rounded-lg text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-[#fde047] disabled:opacity-40 disabled:pointer-events-none active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+          type="button"
+          class="w-8 h-8 rounded-md text-sm text-ink-2 hover:bg-page disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition cursor-pointer"
           disabled={page >= totalPages}
           on:click={() => onPageChange(totalPages)}
-          title="Last Page"
+          title="Halaman Terakhir"
+          aria-label="Last Page"
         >
           »
         </button>

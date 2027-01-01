@@ -1,1 +1,139 @@
-@import "tailwindcss";  
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #1B84FF;
+  --color-primary-active: #056EE9;
+  --color-primary-light: #E9F3FF;
+  --color-success: #17C653;
+  --color-success-light: #DFFFEA;
+  --color-danger: #F8285A;
+  --color-danger-light: #FFEEF3;
+  --color-warning: #F6B100;
+  --color-warning-light: #FFF8DD;
+  --color-info: #7239EA;
+  --color-info-light: #F8F5FF;
+  --color-page: #F5F8FA;
+  --color-sidebar: #0F1629;
+  --color-sidebar-hover: #1A2440;
+  --color-line: #F1F1F4;
+  --color-line-strong: #DBDFE9;
+  --color-ink: #071437;
+  --color-ink-2: #4B5675;
+  --color-ink-3: #78829D;
+  --color-ink-4: #99A1B7;
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-line shadow-[0_3px_4px_0_rgba(0,0,0,0.03)];
+  }
+
+  .card-header {
+    @apply flex items-center justify-between px-6 py-4 border-b border-line min-h-[64px];
+  }
+
+  .card-title {
+    @apply text-base font-semibold text-ink;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-medium transition disabled:opacity-60 cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-active;
+  }
+
+  .btn-light {
+    @apply bg-primary-light text-primary hover:bg-primary hover:text-white;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-line-strong text-ink-2 hover:bg-page;
+  }
+
+  .btn-danger {
+    @apply bg-danger text-white hover:opacity-90;
+  }
+
+  .btn-light-danger {
+    @apply bg-danger-light text-danger hover:bg-danger hover:text-white;
+  }
+
+  .btn-sm {
+    @apply h-8 px-3 text-xs;
+  }
+
+  .btn-icon {
+    @apply w-8 h-8 p-0;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-ink mb-2;
+  }
+
+  .form-input {
+    @apply w-full h-10 px-3 rounded-lg border border-line-strong bg-white text-sm text-ink placeholder:text-ink-4 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition;
+  }
+
+  select.form-input {
+    @apply cursor-pointer;
+  }
+
+  textarea.form-input {
+    @apply h-auto py-2.5 leading-relaxed;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold;
+  }
+
+  .badge-primary {
+    @apply bg-primary-light text-primary;
+  }
+
+  .badge-success {
+    @apply bg-success-light text-success;
+  }
+
+  .badge-danger {
+    @apply bg-danger-light text-danger;
+  }
+
+  .badge-warning {
+    @apply bg-warning-light text-warning;
+  }
+
+  .badge-info {
+    @apply bg-info-light text-info;
+  }
+
+  .badge-gray {
+    @apply bg-page text-ink-3;
+  }
+
+  .table-clean {
+    @apply w-full text-left border-collapse;
+  }
+
+  .table-clean th {
+    @apply text-xs font-semibold uppercase text-ink-4 tracking-wide py-3 px-4 border-b border-dashed border-line-strong;
+  }
+
+  .table-clean td {
+    @apply py-3.5 px-4 text-sm text-ink-2 border-b border-dashed border-line;
+  }
+
+  .table-clean tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .table-clean tbody tr:hover td {
+    @apply bg-page/60;
+  }
+}

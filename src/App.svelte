@@ -50,7 +50,7 @@
 <svelte:window on:popstate={() => (currentPath = window.location.pathname)} />
 
 <div
-  class="min-h-screen bg-[#fdf5cb] text-black antialiased selection:bg-black selection:text-[#fde047]"
+  class="min-h-screen bg-page text-ink font-sans antialiased"
   use:links
 >
   <Router {url}>
